@@ -2,9 +2,7 @@
   "defaultProvider": "argo",
   "defaultModel": "claudeopus55",
   "defaultThinkingLevel": "minimal",
-  "tools": {
-    "defaultTools": ["+codemode"]
-  },
+  "defaultTools": ["+codemode"],
   "hideThinkingBlock": false,
   "powerline": "default",
   "terminal": {
