@@ -18,6 +18,10 @@ _platforms = {
 }
 
 _checksums = {
+    "1.5.0": {
+        "darwin-arm64": "a9bf0d82d58d2a7d337f4ae4171b5fc9ebffe42509527a831364c4b65adf2cdf",
+        "linux-x64": "df870ba0e344cb7b3358d8d8f19397b8b8d225a8669784736ad68a5c2169d53b",
+    },
     "1.1.0": {
         "darwin-arm64": "3455b13de35c15a5893cdebc922678199e90a7ce99b06cbc23f37860e90d63c7",
         "linux-x64": "3faa94666cd3849d37af320ff749407d0271b07a9b94f420c87e30866e10e289",
