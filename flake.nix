@@ -39,6 +39,11 @@
             userEmail = host.email;
           };
           ".gitignore".source = ./git/gitignore;
+
+          ".config/emacs/init.el".source = ./emacs/init.el;
+          ".config/emacs/early-init.el".source = ./emacs/early-init.el;
+          ".config/emacs/elpaca-bootstrap.el".source = ./emacs/elpaca-bootstrap.el;
+          ".config/emacs/skywave-theme.el".source = ./emacs/skywave-theme.el;
         };
 
       };
