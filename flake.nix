@@ -14,7 +14,7 @@
 
   outputs = { self, nixpkgs, home-manager, rex, ... }:
     let
-      baseModule = { pkgs, ... }: {
+      baseModule = host: { pkgs, ... }: {
         home.stateVersion = "25.11";
         programs.home-manager.enable = true;
         news.display = "silent";
@@ -30,6 +30,17 @@
           ripgrep
           zsh
         ];
+
+        home.file = {
+          ".zshrc".source = ./zsh/zshrc;
+          ".zprofile".source = ./zsh/zprofile;
+
+          ".gitconfig".source = pkgs.replaceVars ./git/gitconfig {
+            userEmail = host.email;
+          };
+          ".gitignore".source = ./git/gitignore;
+        };
+
       };
 
       # Containers are only built for linux architectures.
@@ -40,9 +51,9 @@
         atlantis = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages."aarch64-darwin";
           modules = [
-            baseModule
+            (baseModule { email = "shyam@sykloid.org"; })
             rex.homeManagerModules.default
-            {
+            ({ pkgs, ... }: {
               home.username = "sykloid";
               home.homeDirectory = "/Users/sykloid";
 
@@ -68,7 +79,7 @@
                   KeepAlive = false;
                 };
               };
-            }
+            })
           ];
         };
       };
