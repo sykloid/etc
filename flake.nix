@@ -9,13 +9,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    emacs-overlay = {
+      url = "github:nix-community/emacs-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-stable.follows = "nixpkgs";
+    };
+
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, rex, ... }:
+  outputs = { self, nixpkgs, home-manager, emacs-overlay, rex, ... }:
     let
       baseModule = host: { pkgs, ... }: {
         home.stateVersion = "25.11";
@@ -24,7 +30,20 @@
 
         home.packages = with pkgs; [
           bat
-          emacs-nox
+          (emacsWithPackagesFromUsePackage {
+            config = ./emacs/init.el;
+            package = emacs-nox;
+            alwaysEnsure = true;
+            extraEmacsPackages = epkgs: [
+              (epkgs.treesit-grammars.with-grammars (g: with g; [
+                tree-sitter-go
+                tree-sitter-lua
+                tree-sitter-python
+                tree-sitter-tsx
+                tree-sitter-typescript
+              ]))
+            ];
+          })
           fd
           gh
           glab
@@ -45,7 +64,6 @@
 
           ".config/emacs/init.el".source = ./emacs/init.el;
           ".config/emacs/early-init.el".source = ./emacs/early-init.el;
-          ".config/emacs/elpaca-bootstrap.el".source = ./emacs/elpaca-bootstrap.el;
           ".config/emacs/skywave-theme.el".source = ./emacs/skywave-theme.el;
         };
 
@@ -57,7 +75,10 @@
     {
       homeConfigurations = {
         atlantis = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages."aarch64-darwin";
+          pkgs = import nixpkgs {
+            system = "aarch64-darwin";
+            overlays = [ emacs-overlay.overlays.emacs ];
+          };
           modules = [
             (baseModule { email = "shyam@sykloid.org"; })
             rex.homeManagerModules.default

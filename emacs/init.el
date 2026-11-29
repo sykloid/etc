@@ -2,36 +2,29 @@
 ;;; P.C. Shyamshankar 'sykloid' <shyam@sykloid.org>
 
 ;;; Commentary:
-;;; This is the 7th rewrite of this configuration.
+;;; This is the 7.5th rewrite of this configuration.
 
-;;; In this version, we begin moving away from using nix to install
-;;; emacs packages, leaning instead into native emacs tooling such as
-;;; elpaca.
+;;; We moved back to nix, using emacsWithPackagesFromUsePackage so we don't have
+;;; to duplicate things.
 
 ;;; Code:
 
 ;;; * Package Management & Bootstrap
-(load-file (expand-file-name "elpaca-bootstrap.el" user-emacs-directory))
-(setq elpaca-lock-file (expand-file-name "elpaca.lock.el" user-emacs-directory))
-(elpaca-wait)
-
 (setq use-package-enable-imenu-support t)
 (require 'use-package)
 (setq use-package-compute-statistics t)
-(setq use-package-always-ensure t)
-(elpaca elpaca-use-package (elpaca-use-package-mode))
 
 ;;; * Core Packages
-(use-package no-littering :ensure (:wait t)
-  :init
+(use-package no-littering :demand t
+  :config
   (no-littering-theme-backups))
 
-(use-package general :ensure (:wait t)
+(use-package general :demand t
   :functions
   setg
   setd
 
-  :init
+  :config
   (defalias 'setd 'general-setq-default)
   (defalias 'setg 'general-setq)
 
@@ -252,7 +245,7 @@
     "q" 'xref-quit-and-pop-marker-stack
     "RET" 'xref-quit-and-goto-xref))
 
-(use-package which-key
+(use-package which-key :ensure nil
   :init
   (which-key-mode)
 
@@ -599,11 +592,6 @@ Lisp function does not specify a special indentation."
   (setg TeX-parse-self t)
   (setg TeX-PDF-mode t)
   (setg reftex-plug-into-AUCTeX t))
-
-;; In batch mode, drain all elpaca queues before exiting.
-(when noninteractive
-  (run-hooks 'after-init-hook)
-  (elpaca-wait))
 
 (provide 'init)
 ;;; init.el ends here
