@@ -557,10 +557,6 @@ Lisp function does not specify a special indentation."
 
 (use-package markdown-mode)
 
-(use-package python :ensure nil
-  :init
-  (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode)))
-
 (use-package go-ts-mode :ensure nil
   :hook (go-ts-mode . eglot-ensure)
   :init
