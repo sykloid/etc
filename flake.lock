@@ -60,6 +60,53 @@
         "type": "github"
       }
     },
+    "pi-argo": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794950080,
+        "narHash": "sha256-D8ho0/rEhm0Yyr6bW7zOqhuLf1Xd/gWUN9yV2PnV0cE=",
+        "owner": "sly2j",
+        "repo": "pi-argo",
+        "rev": "085f3d7e7bf86513a3c9cf64238c136a38be9c36",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sly2j",
+        "repo": "pi-argo",
+        "rev": "085f3d7e7bf86513a3c9cf64238c136a38be9c36",
+        "type": "github"
+      }
+    },
+    "pi-perplexity": {
+      "flake": false,
+      "locked": {
+        "lastModified": 499162500,
+        "narHash": "sha256-Mc3+tzAIXxOAFFQD1cIFH1c+3Qata0qeVALlymtq8oQ=",
+        "type": "tarball",
+        "url": "https://registry.npmjs.org/pi-perplexity/-/pi-perplexity-0.4.0.tgz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://registry.npmjs.org/pi-perplexity/-/pi-perplexity-0.4.0.tgz"
+      }
+    },
+    "pi-powerline-footer": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784097180,
+        "narHash": "sha256-PMvI4EbvOjahrNuW6GAJJfzTzV5HNIER7BKKOmYMr4s=",
+        "owner": "nicobailon",
+        "repo": "pi-powerline-footer",
+        "rev": "760f828b19349f7158409bf9f84259d9221c1784",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nicobailon",
+        "repo": "pi-powerline-footer",
+        "rev": "760f828b19349f7158409bf9f84259d9221c1784",
+        "type": "github"
+      }
+    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -82,6 +129,9 @@
         "emacs-overlay": "emacs-overlay",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "pi-argo": "pi-argo",
+        "pi-perplexity": "pi-perplexity",
+        "pi-powerline-footer": "pi-powerline-footer",
         "rex": "rex"
       }
     }

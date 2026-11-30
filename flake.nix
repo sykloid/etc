@@ -19,9 +19,25 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # pi packages, used as local package paths (pi loads them in place, with
+    # no install step). Pinned to a commit; bump the ref to update.
+    pi-argo = {
+      url = "github:sly2j/pi-argo/085f3d7e7bf86513a3c9cf64238c136a38be9c36";
+      flake = false;
+    };
+    pi-powerline-footer = {
+      url = "github:nicobailon/pi-powerline-footer/760f828b19349f7158409bf9f84259d9221c1784";
+      flake = false;
+    };
+    # npm tarball; the fetcher strips its top-level package/ directory.
+    pi-perplexity = {
+      url = "https://registry.npmjs.org/pi-perplexity/-/pi-perplexity-0.4.0.tgz";
+      flake = false;
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, emacs-overlay, rex, ... }:
+  outputs = { self, nixpkgs, home-manager, emacs-overlay, rex, pi-argo, pi-powerline-footer, pi-perplexity, ... }:
     let
       baseModule = host: { pkgs, ... }: {
         home.stateVersion = "25.11";
@@ -70,13 +86,15 @@
       };
 
       # Shared configuration for macOS (aarch64-darwin) hosts.
-      mkDarwinHome = { username, email }: home-manager.lib.homeManagerConfiguration {
+      # `host` selects per-host configuration directories, e.g. pi/<host>/.
+      mkDarwinHome = { host, username, email }: home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             system = "aarch64-darwin";
             overlays = [ emacs-overlay.overlays.emacs ];
           };
           modules = [
             (baseModule { inherit email; })
+            (import ./pi/home.nix { inherit host; sources = { inherit pi-argo pi-powerline-footer pi-perplexity; }; })
             rex.homeManagerModules.default
             ({ pkgs, ... }: {
               home.username = username;
@@ -114,11 +132,13 @@
     {
       homeConfigurations = {
         atlantis = mkDarwinHome {
+          host = "atlantis";
           username = "sykloid";
           email = "shyam@sykloid.org";
         };
 
         anl = mkDarwinHome {
+          host = "anl";
           username = "pcshyamshankar";
           email = "pcshyamshankar@anl.gov";
         };
