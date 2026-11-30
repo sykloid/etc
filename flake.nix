@@ -37,7 +37,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, emacs-overlay, rex, pi-argo, pi-powerline-footer, pi-perplexity, ... }:
+  outputs = { nixpkgs, home-manager, emacs-overlay, rex, pi-argo, pi-powerline-footer, pi-perplexity, ... }:
     let
       baseModule = host: { pkgs, ... }: {
         home.stateVersion = "25.11";
@@ -54,6 +54,7 @@
               (epkgs.treesit-grammars.with-grammars (g: with g; [
                 tree-sitter-go
                 tree-sitter-lua
+                tree-sitter-nix
                 tree-sitter-python
                 tree-sitter-tsx
                 tree-sitter-typescript
@@ -68,6 +69,13 @@
           ripgrep
           zsh
         ];
+
+        programs.direnv = {
+          enable = true;
+          nix-direnv = {
+            enable = true;
+          };
+        };
 
         home.file = {
           ".zshrc".source = ./zsh/zshrc;
@@ -128,8 +136,23 @@
 
       # Containers are only built for linux architectures.
       linuxSystems = [ "aarch64-linux" "x86_64-linux" ];
+
+      # Systems the repo itself is worked on from (dev shells).
+      devSystems = [ "aarch64-darwin" ] ++ linuxSystems;
+      forDevSystems = f: nixpkgs.lib.genAttrs devSystems
+        (system: f nixpkgs.legacyPackages.${system});
     in
     {
+      devShells = forDevSystems (pkgs: {
+        default = pkgs.mkShellNoCC {
+          packages = [
+            home-manager.packages.${pkgs.stdenv.hostPlatform.system}.home-manager
+            pkgs.nixfmt
+            pkgs.nil
+          ];
+        };
+      });
+
       homeConfigurations = {
         atlantis = mkDarwinHome {
           host = "atlantis";

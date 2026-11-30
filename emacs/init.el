@@ -77,6 +77,8 @@
   (setg show-trailing-whitespace t)
   (setg tool-bar-mode nil)
 
+  (setg treesit-font-lock-level 4)
+
   (setg backup-by-copying t)
   (setg delete-old-versions t)
   (setg kept-new-versions 6)
@@ -433,6 +435,11 @@ targets."
     "t" 'tempel-insert))
 
 ;;; * Miscellaneous Minor Modes
+;; Per-buffer direnv environments (e.g. nix devShell tools for eglot). Enabled
+;; late so its hook runs before other modes' find-file hooks.
+(use-package envrc
+  :hook (after-init . envrc-global-mode))
+
 (use-package backline
   :after outline
   :init (advice-add 'outline-flag-region :after 'backline-update))
@@ -556,6 +563,10 @@ Lisp function does not specify a special indentation."
 (use-package lua-mode)
 
 (use-package markdown-mode)
+
+(use-package nix-ts-mode
+  :init
+  (add-to-list 'major-mode-remap-alist '(nix-mode . nix-ts-mode)))
 
 (use-package go-ts-mode :ensure nil
   :hook (go-ts-mode . eglot-ensure)
