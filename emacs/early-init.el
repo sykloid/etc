@@ -10,8 +10,5 @@
 (setq inhibit-startup-screen t)
 (menu-bar-mode -1)
 
-;; Package Management
-(setq package-enable-at-startup nil)
-
 (provide 'early-init)
 ;;; early-init.el ends here

@@ -10,7 +10,9 @@
 
 export FPATH=${HOME}/.zfunc:${FPATH}
 
-export EDITOR=emacs
+export ALTERNATE_EDITOR=""
+export EDITOR="emacsclient -t"
+export VISUAL=$EDITOR
 
 # Disable pi's startup network ops: CLI + extension update-available notices,
 # package update checks, and telemetry. Runtime MCP/model calls are unaffected.

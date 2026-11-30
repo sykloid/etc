@@ -1,12 +1,10 @@
 ; Git Configuration
-[include]
-  path = ~/.gitconfig.local
-
 [user]
   name = P.C. Shyamshankar
+  email = @userEmail@
 
 [core]
-  editor = emacsclient -nw
+  editor = emacsclient -t -a ''
   excludesfile = ~/.gitignore
 
 [color]

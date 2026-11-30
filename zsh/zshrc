@@ -24,6 +24,7 @@ HISTSIZE=1048576
 alias ls="ls --color=auto"
 alias l="ls -lhB"
 alias e=$EDITOR
+alias emacs=$EDITOR
 
 # * Reporting
 REPORTTIME=5
