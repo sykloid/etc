@@ -69,22 +69,18 @@
 
       };
 
-      # Containers are only built for linux architectures.
-      linuxSystems = [ "aarch64-linux" "x86_64-linux" ];
-    in
-    {
-      homeConfigurations = {
-        atlantis = home-manager.lib.homeManagerConfiguration {
+      # Shared configuration for macOS (aarch64-darwin) hosts.
+      mkDarwinHome = { username, email }: home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             system = "aarch64-darwin";
             overlays = [ emacs-overlay.overlays.emacs ];
           };
           modules = [
-            (baseModule { email = "shyam@sykloid.org"; })
+            (baseModule { inherit email; })
             rex.homeManagerModules.default
             ({ pkgs, ... }: {
-              home.username = "sykloid";
-              home.homeDirectory = "/Users/sykloid";
+              home.username = username;
+              home.homeDirectory = "/Users/${username}";
 
               # On Darwin, this only installs the client. On linux,
               # both the client and server are present.
@@ -110,6 +106,21 @@
               };
             })
           ];
+        };
+
+      # Containers are only built for linux architectures.
+      linuxSystems = [ "aarch64-linux" "x86_64-linux" ];
+    in
+    {
+      homeConfigurations = {
+        atlantis = mkDarwinHome {
+          username = "sykloid";
+          email = "shyam@sykloid.org";
+        };
+
+        anl = mkDarwinHome {
+          username = "pcshyamshankar";
+          email = "pcshyamshankar@anl.gov";
         };
       };
     };
